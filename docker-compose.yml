@@ -1,0 +1,29 @@
+version: "3.10"
+
+services:
+  webui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sd-webui-forge-classic:latest
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
+      - PYTHONUNBUFFERED=1
+    network_mode: "host"
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./:/workspace
+      - ./models:/workspace/models
+      - ./extensions:/workspace/extensions
+      - ./tmp:/workspace/tmp
+      - ./outputs:/workspace/outputs
+    command: ["bash", "-lc", "python3 launch.py --listen --port 7860 --cuda-malloc --cuda-stream 2 --pin-shared-memory --enable-insecure-extension-access --xformers"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.swo
+*.tmp
+*.log
+tmp/
+.cache/
+.ipynb_checkpoints/
+.git/
+.gitignore
+Dockerfile
+docker-compose.yml
+
+# ignore dirs which are mounted as volumes
+models/
+extensions/
+tmp/
+outputs/
